@@ -58,6 +58,7 @@ const cli = meow(
     '  -d, --diff              ignore unchanged lines (affects Travis only)',
     '      --reporter=REPORTER use a custom vfile-reporter',
     '  --stdin                 read from stdin',
+    '  --silently-ignore       do not fail when given ignored files',
     '',
     'When no input files are given, searches for markdown and text',
     'files in the current directory, `doc`, and `docs`.',
@@ -79,7 +80,8 @@ const cli = meow(
       diff: {type: 'boolean', alias: 'd'},
       reporter: {type: 'string'},
       quiet: {type: 'boolean', alias: 'q'},
-      why: {type: 'boolean', alias: 'w'}
+      why: {type: 'boolean', alias: 'w'},
+      silentlyIgnore: {type: 'boolean'}
     }
   }
 )
@@ -105,6 +107,10 @@ if (cli.flags.stdin) {
   silentlyIgnore = true
 } else {
   globs = cli.input
+}
+
+if (cli.flags.silentlyIgnore) {
+  silentlyIgnore = true
 }
 
 engine(

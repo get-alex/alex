@@ -358,5 +358,32 @@ test('alex-cli', function (t) {
     })
   })
 
+  t.test('silently-ignore flag', function (t) {
+    t.plan(1)
+
+    childProcess.exec(
+      './cli.js --silently-ignore "example.md"',
+      (error, stdout, stderr) => {
+        t.deepEqual(
+          [error, stderr, stdout],
+          [null, '', ''],
+          'should exit successfully with --silently-ignore flag'
+        )
+      }
+    )
+  })
+
+  t.test('without silently-ignore flag', function (t) {
+    t.plan(1)
+
+    childProcess.exec('./cli.js example.md', (error, stdout, stderr) => {
+      t.deepEqual(
+        [error && error.code, /1 error/.test(stderr), stdout],
+        [1, true, ''],
+        'should fail without --silently-ignore flag'
+      )
+    })
+  })
+
   t.end()
 })
