@@ -93,7 +93,7 @@ Or you can follow this step-by-step tutorial:
 Note: alex assumes good intent: that you don’t mean to offend!
 
 See [`retext-equality`][equality] and [`retext-profanities`][profanities] for
-all rules.
+rule details.
 
 **alex** ignores words meant literally, so `“he”`, `He — ...`, and [the
 like][literals] are not warned about.
@@ -664,7 +664,7 @@ Lots of [people helped since][contributors]!
 
 [vfile]: https://github.com/vfile/vfile
 
-[profanities]: https://github.com/retextjs/retext-profanities/blob/main/rules.md
+[profanities]: https://github.com/retextjs/retext-profanities#data
 
 [equality]: https://github.com/retextjs/retext-equality/blob/main/rules.md
 
